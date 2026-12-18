@@ -48,7 +48,7 @@ h1{font-size:clamp(30px,7vw,68px);text-align:center;margin:16px 0 4px;line-heigh
 .live .dot{background:red;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
 
-#surf{display:block;width:100%;height:210px;border:5px outset var(--pink);border-radius:8px;background:#222}
+#surf{cursor:pointer;touch-action:manipulation;user-select:none;display:block;width:100%;height:210px;border:5px outset var(--pink);border-radius:8px;background:#222}
 #duo{display:grid;grid-template-columns:3fr 2fr;gap:10px;align-items:start}#duo>div{min-width:0}
 #chat{background:#0e0e14;border:5px outset var(--them);border-radius:8px;height:236px;display:flex;flex-direction:column}
 #chat header{background:var(--them);color:#000;font-weight:bold;font-size:13px;padding:3px 8px}
@@ -144,8 +144,8 @@ button.p{cursor:pointer}
   <div id="verdict" class="impact outline" role="status"></div>
   <div id="sync"><span id="s1"><span class="dot"></span>CONNECTING TO THE MAINFRAME</span><span id="s2"></span><span id="s3"></span></div>
   <div id="duo"><div>
-  <canvas id="surf" aria-label="A poop endlessly dodging toilets, for your attention span"></canvas>
-  <div class="cap">☝️ gameplay so you don't scroll away. <b id="dodged">0</b> toilets dodged</div></div>
+  <canvas id="surf" tabindex="0" aria-label="Poop game: click a lane or use the left and right arrow keys to dodge toilets"></canvas>
+  <div class="cap"><span id="mode"></span><br><b id="dodged">0</b> toilets dodged · your best: <b id="best">0</b> aura</div></div>
   <section id="chat" aria-label="Fake league chat"><header>💬 LEAGUE CHAT (100% FAKE, nobody typed this)</header><div id="msgs" tabindex="0"></div></section></div>
   <h2 class="impact outline">THE GUYS</h2>
   <div id="rows"></div>
@@ -154,7 +154,7 @@ button.p{cursor:pointer}
   <h2 class="impact outline">BENCH (JAIL)</h2>
   <div id="bench"></div>
 </main>
-<div class="marq alt"><span id="m2">WORT WORT WORT ⚔️ the great journey has been delayed due to injuries ⚔️ LOCAL MAN LOOSENS NECKTIE ⚔️ sanghelios property values plummet ⚔️ shields at 0% ⚔️ ope ⚔️ fuck the hoobs ⚔️ the arbiter has requested a trade ⚔️ he's just standing there (with soup) ⚔️ this lawn isn't going to mow itself ⚔️ WORT WORT WORT</span></div>
+<div class="marq alt"><span id="m2">WORT WORT WORT ⚔️ the great journey has been delayed due to injuries ⚔️ LOCAL MAN LOOSENS NECKTIE ⚔️ thermostat moved to 69, investigation underway ⚔️ potato salad recalled (too much paprika) ⚔️ sanghelios property values plummet ⚔️ shields at 0% ⚔️ ope ⚔️ fuck the hoobs ⚔️ the arbiter has requested a trade ⚔️ he's just standing there (with soup) ⚔️ this lawn isn't going to mow itself ⚔️ WORT WORT WORT</span></div>
 
 <canvas id="noise"></canvas><div id="fx" aria-hidden="true"></div>
 <div id="cele" role="alert"><div class="rays"></div><div class="in"><div class="shout impact outline" id="c1"></div><img id="c2" alt=""><div class="who impact outline" id="c3"></div><div class="what impact outline" id="c4"></div></div></div>
@@ -314,7 +314,7 @@ function render(){
   $("p1").textContent=a.toFixed(2);$("p2").textContent=b.toFixed(2);
   [["a1",US,a,pa],["a2",THEM,b,pb]].forEach(([i,id,p,q])=>{$(i).replaceChildren(el("div","",`vibes projection: ${q.toFixed(1)}`),el("div","",`aura: ${Math.round(p*1000).toLocaleString()} · ${S.teams[id].rec}`))});
   const done=[...A.starters,...B.starters].every(id=>left(S.games[S.info[id]?.team])===0),d=Math.abs(a-b).toFixed(2);
-  $("verdict").textContent=a===b?(done?"A TIE. DISGUSTING.":"0 AURA DIFFERENCE"):done?(a>b?`CAUCASIANS WIN BY ${d}. THE COVENANT HAS FALLEN`:`ELITES WIN BY ${d}. DELETE THE APP`):a>b?`UP ${d}. HIS SHIELDS ARE DOWN`:`DOWN ${d}. HE HAS THE SWORD`;
+  $("verdict").textContent=a===b?(done?"A TIE. DISGUSTING.":"0 AURA DIFFERENCE"):done?(a>b?`CAUCASIANS WIN BY ${d}. THE COVENANT HAS FALLEN`:`ELITES WIN BY ${d}. DELETE THE APP`):a>b?`UP ${d}. ${pick(["HIS SHIELDS ARE DOWN","THE NECKTIE IS LOOSE","LAWN: MOWED","NOW WE'RE COOKING WITH GAS"])}`:`DOWN ${d}. ${pick(["HE HAS THE SWORD","WELP. *SLAPS KNEES*","SOMEONE TOUCHED THE THERMOSTAT","NOT MAD, JUST DISAPPOINTED"])}`;
   $("subline").textContent=A.matchup_id!=null&&A.matchup_id===B.matchup_id?`week ${WEEK} · official beef`:`week ${WEEK} · Sleeper says you don't play each other (Toilet Bowl byes) so this is legally a street fight`;
   $("rows").replaceChildren(...S.slots.map((s,i)=>{const r=el("div","row");r.append(card(A.starters[i],US),el("div","slot impact",s==="FLEX"?"FLX":s),card(B.starters[i],THEM));return r}));
   const ba=A.players.filter(x=>!A.starters.includes(x)),bb=B.players.filter(x=>!B.starters.includes(x));
@@ -373,7 +373,7 @@ function say(t){if(muted||!entered||!window.speechSynthesis||+$("vvol").value===
 
 /* ---------- CELEBRATIONS ---------- */
 const queue=[];let partying=false;
-const SHOUTS=["LETS GOOOOO","W W W W W","HOLY AURA","ABSOLUTE CINEMA","HE COOKED","ELITE DOWN","67 67 67","OH HE'S HIM"];
+const SHOUTS=["LETS GOOOOO","W W W W W","HOLY AURA","ABSOLUTE CINEMA","HE COOKED","ELITE DOWN","67 67 67","OH HE'S HIM","OPE! COMING THROUGH","GIG 'EM","WELP, THAT'LL DO IT","NOW WE'RE COOKING WITH GAS","HOT DIGGITY DOG","THE NECKTIE IS LOOSE","THAT'S A GOOD LOOKIN LAWN","FIRM HANDSHAKES ALL AROUND"];
 const party=(id,ev,fake)=>({id,who:name(id),what:(fake?"(FAKE, JUST TESTING) ":"")+ev.join(" + ")+(S.m[US].starters.includes(id)?"":" ...ON YOUR BENCH 💀"),shout:pick(SHOUTS)});
 const boo=(id,ev,fake)=>({boo:true,text:`${fake?"(FAKE, JUST TESTING) ":""}${name(id)}: ${ev.join(" + ")}. ${pick(["nobody asked","L + ratio + wort","reported to the refs","this is elite slander hours","-500 aura"])}`});
 async function runQueue(){
@@ -383,7 +383,7 @@ async function runQueue(){
     $("c1").textContent=q.shout;$("c3").textContent=q.who;$("c4").textContent=q.what;$("c2").style.display="";$("c2").onerror=()=>$("c2").style.display="none";$("c2").src=photo(q.id);
     $("cele").classList.add("show");if(!calm)document.body.classList.add("shake");
     play("boom","horn","static");setTimeout(()=>play("win"),1300);setTimeout(()=>play("fart"),2700);setTimeout(()=>say(`${q.shout}. ${q.who}!`),500);
-    for(let i=0;i<5;i++){cannon();if(!calm)for(let j=0;j<4;j++)cross(Math.random()<.4?art(pick(["tie","mayo","mower","grill"]),rnd(90,150)):pick(["🔥","W","💯","🏈","🗣️","💪","🚀"]),rnd(40,120));await sleep(1250)}
+    for(let i=0;i<5;i++){cannon();if(!calm)for(let j=0;j<4;j++)cross(Math.random()<.4?art(pick(["tie","mayo","mower","grill","shoe","thermo"]),rnd(90,150)):pick(["🔥","W","💯","🏈","🗣️","💪","🚀"]),rnd(40,120));await sleep(1250)}
     $("cele").classList.remove("show");document.body.classList.remove("shake");await sleep(500)}
   partying=false}
 function hype(id){if(partying)return;audio();const ev=bigPlays({},S.stats[id],isDef(id));
@@ -416,6 +416,8 @@ const ART={
  tie:[70,170,'<path d="M20 4H50L44 30H26Z" fill="#14285a" stroke="#fff" stroke-width="4"/><path d="M26 30H44L62 132L35 166L8 132Z" fill="#d21f35" stroke="#fff" stroke-width="4"/><path d="M22 58L50 46M17 88L55 70M12 118L60 96M20 146L61 124" stroke="#14285a" stroke-width="10"/>'],
  mayo:[100,130,'<rect x="20" y="4" width="60" height="22" rx="5" fill="#2465d6" stroke="#000" stroke-width="4"/><path d="M14 40Q14 26 28 26H72Q86 26 86 40V112Q86 126 72 126H28Q14 126 14 112Z" fill="#fffbe8" stroke="#000" stroke-width="4"/><rect x="14" y="56" width="72" height="42" fill="#ffe600" stroke="#000" stroke-width="3"/><text x="50" y="76" text-anchor="middle" font-family="Impact,sans-serif" font-size="20">MAYO</text><text x="50" y="92" text-anchor="middle" font-family="Impact,sans-serif" font-size="11">(TOO SPICY)</text>'],
  mower:[200,130,'<path d="M60 84L12 12H-4" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round"/><path d="M52 82Q56 58 92 58H158Q184 62 186 96H52Z" fill="#e0262e" stroke="#000" stroke-width="5"/><rect x="92" y="36" width="50" height="24" rx="5" fill="#333" stroke="#000" stroke-width="4"/><g fill="#222" stroke="#ddd" stroke-width="6"><circle cx="74" cy="106" r="18"/><circle cx="164" cy="106" r="18"/></g><path d="M34 112l-14-12M36 120H12M30 104L24 88" stroke="#39ff14" stroke-width="6"/>'],
+ thermo:[150,110,'<rect x="4" y="4" width="142" height="102" rx="16" fill="#f4f1e6" stroke="#000" stroke-width="5"/><rect x="20" y="18" width="110" height="46" rx="5" fill="#b9d7a8" stroke="#000" stroke-width="3"/><text x="75" y="54" text-anchor="middle" font-family="Impact,sans-serif" font-size="36">68°F</text><text x="75" y="90" text-anchor="middle" font-family="Impact,sans-serif" font-size="18" fill="#d21f35">DO NOT TOUCH</text>'],
+ shoe:[170,90,'<path d="M8 14Q34 24 54 8Q72 38 112 44Q160 48 162 70H8Z" fill="#f7f7f7" stroke="#000" stroke-width="5" stroke-linejoin="round"/><path d="M4 68H166V80Q84 90 4 80Z" fill="#b9bec7" stroke="#000" stroke-width="4"/><path d="M62 24L52 36M76 33L66 46M92 39L84 52" stroke="#666" stroke-width="5"/><text x="36" y="58" text-anchor="middle" font-family="Impact,sans-serif" font-size="24" fill="#14285a">DAD</text>'],
  grill:[130,150,'<path d="M14 66Q14 18 65 18Q116 18 116 66Z" fill="#222" stroke="#fff" stroke-width="4"/><path d="M14 72H116Q110 112 65 112Q20 112 14 72Z" fill="#333" stroke="#fff" stroke-width="4"/><path d="M40 108L22 148M90 108L108 148" stroke="#aaa" stroke-width="7"/><path d="M52 14V4H78V14" fill="none" stroke="#aaa" stroke-width="6"/><text x="65" y="98" text-anchor="middle" font-size="22">🌭🍔</text>']
 };
 function art(n,w){const [W,H,b]=ART[n],d=el("div");d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${w}" height="${w*H/W}">${b}</svg>`;return d}
@@ -444,12 +446,14 @@ const CHAOS=[
   hoobs,hoobs, // twice = shows up twice as often
   ()=>{ghostRun();play("shields")},
   ()=>{mowRun();play("modem")},
+  ()=>{cross(art("thermo",210),0,{spin:0,tilt:8,ms:5000});play("shields")},
+  ()=>{many(3,350,()=>cross(art("shoe",rnd(110,180)),0,{spin:0,tilt:22}));play("boing")},
   ()=>{many(3,350,()=>cross(art("tie",rnd(40,80)),0));play("slide")},
   ()=>{many(3,350,()=>cross(art("mayo",rnd(70,130)),0,{spin:0,tilt:20}));play("boing")},
   ()=>{cross(art("grill",170),0,{spin:0,tilt:6,ms:5000});many(3,350,()=>cross(pick(["🌭","🍔","💨"]),rnd(40,80)));play("static")},
   ()=>{cross(art("sword",260),0,{dir:false,spin:0,tilt:10,amp:0,y:innerHeight*.4,ms:2600});cross(art("tie",90),0,{dir:true,spin:0,tilt:25,amp:0,y:innerHeight*.35,ms:2600});setTimeout(()=>cross("💥",150,{ms:2200}),1200);play("sword")},
   ()=>{const i=pic(THEM);if(i){i.style.opacity=.22;const w=el("div");w.append(i,el("div","impact outline","(invisible)"));cross(w,0,{spin:0,tilt:4,amp:10,ms:8000})}play("static")},
-  ()=>{cross(pick(["OPE, JUST GONNA SNEAK PAST YA","WHO TOUCHED THE THERMOSTAT","WORKING HARD OR HARDLY WORKING","THE GREAT JOURNEY (TO LAST PLACE)","FINISH THE FIGHT (PLEASE, IT'S LATE)","THE ARBITER IS ON WAIVERS"]),rnd(34,62),{spin:0,tilt:4,ms:7500});play("static")},
+  ()=>{cross(pick(["OPE, JUST GONNA SNEAK PAST YA","WHO TOUCHED THE THERMOSTAT","WORKING HARD OR HARDLY WORKING","MUST BE FREE THEN","WE HAVE FOOD AT HOME","LET'S CIRCLE BACK TO WINNING","*slaps knees* WELP","THEY DON'T MAKE 'EM LIKE THEY USED TO","GIG 'EM (GENTLY)","THE GREAT JOURNEY (TO LAST PLACE)","FINISH THE FIGHT (PLEASE, IT'S LATE)","THE ARBITER IS ON WAIVERS"]),rnd(34,62),{spin:0,tilt:4,ms:7500});play("static")},
   ()=>{elite();play("wort")},
   ()=>{many(3,350,()=>cross("🍲",rnd(40,90),{spin:0,tilt:20}));play("slurp")},
   ()=>{const i=pic(US);if(i)cross(i,0,{spin:1440,ms:4000});play("slide")},
@@ -492,6 +496,11 @@ const trashAny=deck("trash",[
  "Respawning in three. Two. Next year.",
  "Your team has legendary difficulty, and easy mode results.",
  "Put the bowl down and set your lineup.",
+ "We would like to speak to your manager. Oh wait. That is you.",
+ "Not mad, Elites. Just disappointed.",
+ "Get off our lawn, split chin.",
+ "We mowed the lawn, and then we mowed your secondary.",
+ "Ope. Just gonna sneak right past you in the standings.",
  "Breaking news. Local alien drops soup. Season also dropped."]);
 const trashUp=deck("trashup",["You are losing to the Caucasians. Let that sink in.","Elites are behind. Please recharge your shields and try again.","The Covenant is losing to a man in a necktie.","Scoreboard, split chin. Scoreboard.","We are winning. I am as surprised as you are."]);
 const trashDown=deck("trashdown",["Enjoy the lead, split chin. It is temporary.","We are only losing to be polite.","Elites are winning? I demand a recount.","They are ahead. Clearly, they found the overshield.","We are letting them feel something before we take it away."]);
@@ -528,10 +537,15 @@ const CHAT=[
  "caucasians drafted with the thermostat at 68 and it shows","caucasians out here playing like unseasoned chicken","somebody take the mayo away from him","caucasians clapped when the plane landed and that was their best play","the necktie is cutting off circulation to the offense",
  "he's going to say 'welp' and slap his knees any minute","caucasians roster is room temperature","he mowed the lawn instead of checking injuries","that smile is the smile of a man with no RB depth","caucasians said 'ope' and got run over",
  "this team has the rhythm of a wedding electric slide","defending champ btw. DEFENDING CHAMP 😭","he won it all in 2025 and spent it all on mayo","bro went from champion to chamber pot","he's grilling. his team is also cooked",
- "caucasians brought potato salad with raisins to a title defense","new balance shoes, old balance standings","he said 'working hard or hardly working' and it was hardly working","the lawn looks great though","caucasians playing like they have a 9am meeting"];
+ "caucasians brought potato salad with raisins to a title defense","new balance shoes, old balance standings","he said 'working hard or hardly working' and it was hardly working","the lawn looks great though","caucasians playing like they have a 9am meeting",
+ "caucasians' whole offense is a firm handshake","he asked the waiter if the ketchup was spicy and it shows","caucasians lineup was set by a guy who says 'let's circle back'","his flex spot is wearing cargo shorts","caucasians called a timeout to check the weather radar",
+ "he has a favorite burner on the stove and no favorite running back","this team backs into parking spaces and out of playoff races","caucasians said 'looks like rain' and then it rained interceptions","he's standing in the driveway with his hands on his hips looking at this lineup","bro's draft strategy was costco samples",
+ "caucasians applaud themselves for getting out of a chair","his roster has a 'live laugh lose' sign in the kitchen","he'd trade his whole team for a good parking spot","caucasians defense waved and said 'after you'","someone moved his lawn chair and the season fell apart",
+ "college station has more cows than he has points","gig 'em? he can't even get 'em","the 12th man wouldn't start for this team either","caucasians got the early bird special and the early elimination","he's one 'back in my day' away from starting a retired guy",
+ "that necktie has seen things. mostly losses","the grin doesn't match the record","he told the cashier 'must be free then' when it didn't scan. same energy as this lineup","caucasians brought a casserole to a knife fight","dad sneezed and it was louder than his whole bench"];
 const PLAYER=deck("ptemplate",["starting {p} is a cry for help","{p} deserves better than the {t}","{p} has to list the {t} on his resume now","{p} found out who rosters him and sighed","does {p} know he's part of this",
  "free {p}","i offered a kicker for {p} and the {t} thought about it","{p} is carrying the {t} like groceries in one trip","praying for {p} in these trying times","if {p} goes off for the {t} i'm deleting the app","{p} to the {t} was a hostage situation","someone wellness check {p}"]);
-const REACT={us:deck("react-us",["ok caucasians we get it","he's gonna play the airhorn isn't he","one good play and he's unbearable","cool. still a toilet bowl team","confetti for THAT?","necktie guy is doing the dance again","oh no he's happy","great now we have to hear about it","he just slapped his knees. i heard it from here","somewhere a lawnmower revved","even a broken clock","elites shields DOWN 💥","okay that was kind of nasty","screenshot it, it won't happen again","that's one. you need like nine more"]),
+const REACT={us:deck("react-us",["ok caucasians we get it","he's gonna play the airhorn isn't he","one good play and he's unbearable","cool. still a toilet bowl team","confetti for THAT?","necktie guy is doing the dance again","oh no he's happy","great now we have to hear about it","he just slapped his knees. i heard it from here","somewhere a lawnmower revved","he just said 'now we're cooking with gas'","ope there he goes","the necktie is SPINNING","he's calling his dad about it","free sample energy","he tucked his shirt in for that one","even a broken clock","elites shields DOWN 💥","okay that was kind of nasty","screenshot it, it won't happen again","that's one. you need like nine more"]),
  them:deck("react-them",["WORT WORT WORT","caucasians fans in shambles 😭","someone check on necktie guy","even the alien is surprised","HE HAS THE ENERGY SWORD","killtacular","the covenant is so back","stuck him with the plasma lmaooo","the pozole is hitting","shields recharged apparently","the arbiter is smiling with all four jaws","necktie just got tighter","oh he's LOSING losing","split chin gang rise up","caucasians down bad, mayo everywhere","running riot"])};
 const SCORE=deck("score",["{a} to {b}. is that the score or the temperature","{w} up {d} and somehow still losing at life","{r1} vs {r2}. a clash of absolutely nobody","{a} to {b} and i feel worse for knowing","{w} by {d}. alert literally no one","{d} points apart and zero points worth watching"]);
 const COLORS=["#ff7ae0","#ffe600","#39ff14","#39c6ff","#ff9d4d","#b79bff"];
@@ -561,27 +575,60 @@ function chatReact(side){many(2,1200,()=>chatMsg(REACT[side]()))}
 const nz=$("noise"),nx=nz.getContext("2d");nz.width=160;nz.height=100;const nd=nx.createImageData(160,100);
 setInterval(()=>{if(calm||document.hidden)return;for(let i=0;i<nd.data.length;i+=4){nd.data[i]=nd.data[i+1]=nd.data[i+2]=Math.random()*255;nd.data[i+3]=255}nx.putImageData(nd,0,0)},110);
 
-/* ---------- RETENTION GAMEPLAY ---------- */
-(()=>{
-  const c=$("surf"),g=c.getContext("2d");let obs=[],lane=1,x=1,t0=0,spawn=0,n=0,dist=0,jump=0;
-  function size(){c.width=c.clientWidth;c.height=c.clientHeight}size();addEventListener("resize",size);
-  function frame(t){requestAnimationFrame(frame);if(document.hidden||(calm&&n+dist>0))return;
-    const dt=Math.min(.05,(t-t0)/1e3);t0=t;dist+=dt;const W=c.width,H=c.height,hy=H*.28,
-      P=(l,z)=>{const p=1/(1+z*3.2),w=Math.min(W*.8,620);return[W/2+(l-1)*w/3*p,hy+(H*.9-hy)*p,p]};
+/* ---------- RETENTION GAMEPLAY ----------
+   Click a lane (or arrow keys) to drive. Ignored for 10s, it goes back to driving itself, badly. */
+const poop=(()=>{
+  const c=$("surf"),g=c.getContext("2d"),IDLE=10;
+  let obs,lane,x,spawn,n,score,run,dead,pops,manual=false,idle=0,t0=0,drawn=false,best=store.get("brainrot-best")||0;
+  const speed=()=>Math.min(3.4,1.8+run*(manual?.025:.008));
+  function reset(m){obs=[];lane=x=1;spawn=.4;n=score=run=dead=idle=0;pops=[];manual=m;$("dodged").textContent=0}
+  function caption(){$("mode").textContent=manual?"YOU are driving the poop. don't blow it.":"👆 click a lane to drive the poop. ignore it and it drives itself (badly).";$("best").textContent=best}
+  function steer(l){
+    if(dead&&manual&&dead<.6)return;            // don't let a panic click skip the death screen
+    if(!manual||dead){reset(true);caption()}
+    lane=Math.max(0,Math.min(2,l));idle=0}
+  function die(){dead=.001;if(manual){play("flush");const s=score|0;if(s>best){best=s;store.set("brainrot-best",best)}caption()}}
+  function step(dt){
+    if(dead){dead+=dt;if(dead>(manual?4:2)){reset(false);caption()}return}
+    run+=dt;idle+=dt;score+=dt*67;
+    if(manual&&idle>IDLE){manual=false;caption()}
+    if((spawn-=dt)<0){spawn=rnd(.6,1.1);const l=Math.random()*3|0;obs.push({l,z:5,k:"🚽"});if(Math.random()<.6)obs.push({l:(l+1+(Math.random()*2|0))%3,z:5,k:pick(["🛸","🪙","🏈"])})}
+    const v=speed();obs.forEach(o=>o.z-=dt*v);
+    if(!manual){
+      const near=obs.filter(o=>o.k==="🚽"&&o.z>0&&o.z<1.5);
+      // each toilet dead ahead has a small chance of the autopilot just not noticing it
+      near.forEach(o=>{if(o.l===lane&&!o.seen){o.seen=true;o.miss=Math.random()<.08}});
+      const fear=near.filter(o=>!o.miss);
+      if(fear.some(o=>o.l===lane)&&!near.some(o=>o.miss)){const free=[0,1,2].filter(l=>!fear.some(o=>o.l===l));if(free.length)lane=pick(free)}}
+    x+=(lane-x)*Math.min(1,dt*12);
+    obs=obs.filter(o=>{if(o.z>0)return true;
+      const hit=Math.abs(x-o.l)<.5;
+      if(o.k==="🚽"){if(hit&&!dead)die();else if(!hit)$("dodged").textContent=++n}
+      else if(hit){score+=250;pops.push({l:o.l,a:0});if(manual&&ac&&!muted&&entered)tone("square",900,0,.12,.2,1500)}
+      return false});
+    pops=pops.filter(p=>(p.a+=dt)<.8)}
+  function draw(){
+    const W=c.width,H=c.height,hy=H*.28,P=(l,z)=>{const p=1/(1+z*3.2),w=Math.min(W*.8,620);return[W/2+(l-1)*w/3*p,hy+(H*.9-hy)*p,p]};
+    g.textAlign="center";
     g.fillStyle="#6be1ff";g.fillRect(0,0,W,hy);g.fillStyle="#2e8b3d";g.fillRect(0,hy,W,H);
     for(let i=0;i<9;i++){const h=20+(i*37%40);g.fillStyle=["#7b4bd6","#d64b8a","#e0912f"][i%3];g.fillRect(i*W/9,hy-h,W/9-6,h)}
     const a=P(-.5,6),b=P(2.5,6),d=P(2.5,-.1),e=P(-.5,-.1);g.fillStyle="#55504a";g.beginPath();[a,b,d,e].forEach((q,i)=>g[i?"lineTo":"moveTo"](q[0],q[1]));g.fill();
-    g.strokeStyle="#c9b48a";for(let i=0;i<14;i++){const z=((i/14-dist*.28)%1+1)%1*5,l=P(-.5,z),r=P(2.5,z);g.lineWidth=5*l[2];g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(r[0],r[1]);g.stroke()}
-    spawn-=dt;if(spawn<0){spawn=rnd(.6,1.1);const l=Math.random()*3|0;obs.push({l,z:5,k:"🚽"});if(Math.random()<.6)obs.push({l:(l+1)%3,z:5,k:pick(["🛸","🪙","🏈"])})}
-    obs.forEach(o=>o.z-=dt*1.8);
-    const near=obs.filter(o=>o.k==="🚽"&&o.z>0&&o.z<1.5);
-    if(near.some(o=>o.l===lane)){const free=[0,1,2].filter(l=>Math.abs(l-lane)<2&&!near.some(o=>o.l===l));if(free.length)lane=pick(free);else jump=1}
-    x+=(lane-x)*Math.min(1,dt*12);jump=Math.max(0,jump-dt*1.6);
-    obs=obs.filter(o=>{if(o.z<=0){if(o.k==="🚽")$("dodged").textContent=++n;return false}return true});
-    g.textAlign="center";obs.sort((p,q)=>q.z-p.z).forEach(o=>{const q=P(o.l,o.z);g.font=62*q[2]+"px serif";g.fillText(o.k,q[0],q[1])});
-    const m=P(x,0);g.save();g.translate(m[0],m[1]-Math.abs(Math.sin(dist*9))*9-Math.sin(jump*Math.PI)*60);g.rotate(Math.sin(dist*9)*.16);g.font="58px serif";g.fillText("💩",0,0);g.restore();
-    g.textAlign="left";g.font="bold 18px Impact,sans-serif";g.fillStyle="#fff";g.strokeStyle="#000";g.lineWidth=4;const s="AURA "+(dist*67|0);g.strokeText(s,10,24);g.fillText(s,10,24);
-  }requestAnimationFrame(frame)})();
+    if(manual&&!dead){const q=[P(lane-.5,5),P(lane+.5,5),P(lane+.5,-.1),P(lane-.5,-.1)];g.fillStyle="#ffe60033";g.beginPath();q.forEach((k,i)=>g[i?"lineTo":"moveTo"](k[0],k[1]));g.fill()}
+    g.strokeStyle="#c9b48a";for(let i=0;i<14;i++){const z=((i/14-run*.28)%1+1)%1*5,l=P(-.5,z),r=P(2.5,z);g.lineWidth=5*l[2];g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(r[0],r[1]);g.stroke()}
+    g.fillStyle="#000";[...obs].sort((p,q)=>q.z-p.z).forEach(o=>{const q=P(o.l,o.z);g.font=62*q[2]+"px serif";g.fillText(o.k,q[0],q[1])});
+    const m=P(x,0);g.save();g.translate(m[0],m[1]-(dead?0:Math.abs(Math.sin(run*9))*9));
+    if(dead){g.rotate(Math.min(dead*9,Math.PI));g.scale(1.3,.55)}else g.rotate(Math.sin(run*9)*.16);
+    g.font="58px serif";g.fillText("💩",0,0);g.restore();
+    const txt=(s,x,y,f,col)=>{g.font=`bold ${f}px Impact,sans-serif`;g.lineWidth=f/5;g.lineJoin="round";g.strokeStyle="#000";g.fillStyle=col||"#fff";g.strokeText(s,x,y);g.fillText(s,x,y)};
+    pops.forEach(p=>{const q=P(p.l,0);txt("+250",q[0],q[1]-50-p.a*50,20,"#39ff14")});
+    if(dead){txt(manual?"FLUSHED":"IT FORGOT TO STEER",W/2,H*.5,Math.min(46,W/9),"#ff2bd6");txt(manual?`AURA ${score|0} · click to go again`:"click to show it how it's done",W/2,H*.5+28,17)}
+    g.textAlign="left";txt("AURA "+(score|0),10,24,18);g.textAlign="right";txt(manual?"YOU":"AUTOPILOT",W-10,24,18,manual?"#39ff14":"#ffe600")}
+  function size(){c.width=c.clientWidth;c.height=c.clientHeight;drawn=false}
+  function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-t0)/1e3);t0=t;if(document.hidden||(calm&&!manual&&drawn))return;step(dt);draw();drawn=true}
+  c.addEventListener("pointerdown",e=>{const r=c.getBoundingClientRect();steer((e.clientX-r.left)/r.width*3|0)});
+  c.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();steer((manual&&!dead?lane:1)+d)}});
+  addEventListener("resize",size);reset(false);caption();size();requestAnimationFrame(frame);
+  return {step,steer,get s(){return{manual,dead,lane,x,n,score,run,obs,best}}}})();
 
 /* ---------- BUTTONS ---------- */
 function setCalm(x){calm=x;document.body.classList.toggle("calm",x);$("bCalm").setAttribute("aria-pressed",x);if(x)$("fx").replaceChildren()}
