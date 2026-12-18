@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>💩 CAUCASIANS vs ELITES 💩 (REAL) (NOT CLICKBAIT)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💩</text></svg>">
+<style>
+*{box-sizing:border-box}
+:root{--us:#ffe600;--them:#39c6ff;--pink:#ff2bd6;--lime:#39ff14}
+html{background:#1b0038}
+body{margin:0;min-height:100vh;color:#fff;font-family:"Comic Sans MS","Comic Sans","Chalkboard SE","Comic Neue",cursive;overflow-x:hidden;padding-bottom:84px;
+ background:repeating-conic-gradient(from 0deg at 50% 260px,#1b0038 0 10deg,#2c0059 10deg 20deg)}
+button,input{font:inherit}
+.impact{font-family:Impact,"Haettenschweiler","Arial Narrow Bold","Anton",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.outline{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 4px 0 #000}
+
+.marq{background:var(--lime);color:#000;overflow:hidden;white-space:nowrap;border-block:4px dashed #000;font-size:18px;font-weight:bold;padding:4px 0}
+.marq.alt{background:var(--pink);color:#fff}
+.marq span{display:inline-block;padding-left:100%;animation:marq 34s linear infinite}
+.marq.alt span{animation-direction:reverse}
+@keyframes marq{to{transform:translateX(-100%)}}
+
+main{max-width:1000px;margin:auto;padding:0 12px;position:relative;z-index:2}
+h1{font-size:clamp(30px,7vw,68px);text-align:center;margin:16px 0 4px;line-height:1;color:var(--us);transform:rotate(-2deg);animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(2deg) scale(1.03)}}
+.sub{text-align:center;margin:8px 0 14px;font-size:15px}
+
+#score{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.team{border:6px ridge;border-radius:18px;padding:10px;background:#000a;min-width:0}
+.team.us{border-color:var(--us)}.team.them{border-color:var(--them)}
+.logo{width:clamp(84px,20vw,170px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:5px dotted #fff}
+.us .logo{animation:spinny 9s linear infinite}
+.them .logo{animation:jig 1.3s ease-in-out infinite}
+@keyframes spinny{0%,60%{transform:rotate(0)}80%{transform:rotate(360deg) scale(1.15)}100%{transform:rotate(360deg)}}
+@keyframes jig{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg) translateY(-6px)}}
+.tname{font-size:clamp(14px,3.2vw,24px);line-height:1.1;margin-top:6px}
+.pts{font-size:clamp(44px,12vw,104px);line-height:1;font-variant-numeric:tabular-nums}
+.us .pts{color:var(--us)}.them .pts{color:var(--them)}
+.small{font-size:13px;opacity:.95}
+.vs{font-size:clamp(24px,6vw,58px);color:var(--pink);animation:wob 1.4s infinite}
+#verdict{text-align:center;font-size:clamp(18px,4.5vw,32px);margin:14px 0;color:var(--lime)}
+
+#sync{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;background:#000;border:3px dashed var(--lime);padding:6px 10px;font:bold 14px "Courier New",monospace;color:var(--lime);margin:12px 0}
+#sync.bad{color:#ff6b6b;border-color:#ff6b6b}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#888;margin-right:5px}
+.live .dot{background:red;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+#surf{display:block;width:100%;height:210px;border:5px outset var(--pink);border-radius:8px;background:#222}
+#duo{display:grid;grid-template-columns:3fr 2fr;gap:10px;align-items:start}#duo>div{min-width:0}
+#chat{background:#0e0e14;border:5px outset var(--them);border-radius:8px;height:236px;display:flex;flex-direction:column}
+#chat header{background:var(--them);color:#000;font-weight:bold;font-size:13px;padding:3px 8px}
+#msgs{flex:1;overflow-y:auto;padding:6px 8px;font-size:14px;line-height:1.3;overscroll-behavior:contain}
+#msgs div{margin-bottom:6px;overflow-wrap:anywhere}#msgs b{margin-right:5px}
+#msgs img{width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px}
+.cap{text-align:center;margin:4px 0 18px;font-size:13px}
+
+h2{font-size:30px;margin:22px 0 8px;text-align:center;color:var(--pink)}
+.row{display:grid;grid-template-columns:1fr 52px 1fr;gap:6px;margin-bottom:6px;align-items:stretch}
+.slot{display:grid;place-items:center;background:var(--pink);font-size:13px;border-radius:8px;color:#000;font-weight:bold}
+.p{display:flex;align-items:center;gap:8px;background:#000c;border:2px solid #fff5;border-radius:10px;padding:5px 8px;min-width:0;width:100%;color:#fff;text-align:left;position:relative}
+.p.r{flex-direction:row-reverse;text-align:right}
+.p.on{border-color:var(--lime)}
+.p.big{border-color:var(--us);background:#4a3c00}
+button.p{cursor:pointer}
+.p img{width:44px;height:44px;object-fit:cover;object-position:top;border-radius:8px;background:#fff2;flex:none}
+.p .n{flex:1;min-width:0}
+.p b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p i{display:block;font-style:normal;font-size:12px;color:#ddd;line-height:1.25}
+.p .x{font-size:23px;font-variant-numeric:tabular-nums}
+.bump{animation:bump .7s 3}
+@keyframes bump{50%{transform:scale(1.07) rotate(-2deg)}}
+.plus{position:absolute;right:20%;top:-6px;color:var(--lime);font-size:28px;pointer-events:none;animation:up 3s forwards}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+#feed{list-style:none;padding:0;margin:0 0 20px}
+#feed li{background:#000b;border-left:8px solid var(--us);padding:8px 12px;margin-bottom:6px}
+#feed li.them{border-color:var(--them)}
+#feed li.none{border-color:#888}
+
+#bar{position:fixed;inset:auto 0 0;z-index:60;background:#000;border-top:4px solid var(--us);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:7px}
+#bar button{background:var(--us);color:#000;border:4px outset #fff;padding:6px 11px;font-weight:bold;cursor:pointer;font-size:14px}
+#bar button:active{border-style:inset}
+#bar button[aria-pressed=true]{background:var(--lime)}
+:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+#bar input{width:80px;vertical-align:middle}#bar .vl{font-size:12px;font-weight:bold}
+
+#fx,#conf,#noise{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+#fx{z-index:30;overflow:hidden}#conf{z-index:55}#noise{z-index:20;opacity:.035;image-rendering:pixelated}
+.sprite{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.sprite svg{display:block;overflow:visible}
+.sprite .ride{position:relative}.sprite .ride img{position:absolute;width:90px;height:90px;border-radius:50%}
+.sprite img{width:150px;height:150px;object-fit:cover;border-radius:16px;border:4px solid #fff;display:block}
+
+#cele{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;pointer-events:none;overflow:hidden;background:#000b}
+#cele.show{display:grid}
+#cele .rays{position:absolute;width:220vmax;height:220vmax;left:50%;top:50%;margin:-110vmax;background:repeating-conic-gradient(#ffe600aa 0 12deg,#ff2bd6aa 12deg 24deg);animation:rot 14s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#cele .in{position:relative;padding:14px;max-width:95vw;animation:slam .5s cubic-bezier(.2,2,.4,1)}
+@keyframes slam{from{transform:scale(4);opacity:0}}
+#cele img{height:min(30vh,240px);max-width:80vw;background:#fff;border:8px ridge gold;border-radius:20px;animation:hop .7s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-22px)}}
+#cele .shout{font-size:clamp(34px,10vw,110px);line-height:1;color:var(--lime)}
+#cele .who{font-size:clamp(30px,8vw,84px);line-height:1;color:#fff}
+#cele .what{font-size:clamp(18px,4.6vw,40px);color:var(--us);margin-top:8px}
+.shake main{animation:shake .16s linear 9}
+@keyframes shake{25%{transform:translate(9px,-6px)}50%{transform:translate(-8px,7px)}75%{transform:translate(6px,6px)}}
+
+#toast{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:52;background:#003a52;border:5px dashed var(--them);padding:14px 20px;font-size:20px;text-align:center;display:none;width:max-content;max-width:92vw}
+
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:16px;background:repeating-linear-gradient(45deg,#1b0038 0 40px,#3a0070 40px 80px)}
+#gate button{font-size:clamp(24px,7vw,54px);background:var(--lime);color:#000;border:10px outset #fff;padding:16px 26px;cursor:pointer;animation:wob 1.2s infinite}
+#gate img{width:130px;height:130px;object-fit:cover;border-radius:50%}
+
+.calm *{animation:none!important}
+.calm #noise,.calm #fx{display:none}
+.calm .marq span{padding-left:10px}
+@media(max-width:620px){
+ .p{gap:5px;padding:5px}.p img{width:30px;height:30px}.p b{font-size:12px}.p i{font-size:11px}.p .x{font-size:17px}
+ .row{grid-template-columns:1fr 34px 1fr;gap:3px}.slot{font-size:10px}
+ #duo{grid-template-columns:1fr;margin-bottom:14px}#chat{height:210px}#duo .cap{margin-bottom:4px}
+ #surf{height:170px}body{padding-bottom:90px}#bar{gap:4px;padding:5px}#bar button{font-size:11px;padding:4px 5px;border-width:3px}#bar input{width:52px}#bar .vl{font-size:10px}#bar .lbl{display:none}.team{padding:6px}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div><img id="g1" alt=""> <img id="g2" alt=""></div>
+  <div class="impact outline" style="font-size:clamp(28px,8vw,70px);line-height:1">CAUCASIANS vs ELITES</div>
+  <button id="enter" class="impact">LET ME IN 🚽</button>
+  <div>warning: loud, stupid, moves a lot. there is a calm button for cowards.</div>
+</div>
+
+<div class="marq"><span id="m1">loading brainrot...</span></div>
+<main>
+  <h1 class="impact outline">THE BATTLE OF WHO CARES LESS</h1>
+  <div class="sub" id="subline">week 15 · both teams are on a Toilet Bowl bye so this is legally a street fight</div>
+  <section id="score" aria-label="Score">
+    <div class="team us"><img class="logo" id="l1" alt="CollegeStation Caucasians logo"><div class="tname impact" id="n1">CollegeStation Caucasians</div><div class="pts impact outline" id="p1">--</div><div class="small" id="a1"></div></div>
+    <div class="vs impact outline">VS</div>
+    <div class="team them"><img class="logo" id="l2" alt="Sanghelios Elites logo"><div class="tname impact" id="n2">Sanghelios Elites</div><div class="pts impact outline" id="p2">--</div><div class="small" id="a2"></div></div>
+  </section>
+  <div id="verdict" class="impact outline" role="status"></div>
+  <div id="sync"><span id="s1"><span class="dot"></span>CONNECTING TO THE MAINFRAME</span><span id="s2"></span><span id="s3"></span></div>
+  <div id="duo"><div>
+  <canvas id="surf" aria-label="A poop endlessly dodging toilets, for your attention span"></canvas>
+  <div class="cap">☝️ gameplay so you don't scroll away. <b id="dodged">0</b> toilets dodged</div></div>
+  <section id="chat" aria-label="Fake league chat"><header>💬 LEAGUE CHAT (100% FAKE, nobody typed this)</header><div id="msgs" tabindex="0"></div></section></div>
+  <h2 class="impact outline">THE GUYS</h2>
+  <div id="rows"></div>
+  <h2 class="impact outline">BIG PLAYS (20+ YDS OR A TD)</h2>
+  <ul id="feed"></ul>
+  <h2 class="impact outline">BENCH (JAIL)</h2>
+  <div id="bench"></div>
+</main>
+<div class="marq alt"><span id="m2">WORT WORT WORT ⚔️ the great journey has been delayed due to injuries ⚔️ LOCAL MAN LOOSENS NECKTIE ⚔️ sanghelios property values plummet ⚔️ shields at 0% ⚔️ ope ⚔️ fuck the hoobs ⚔️ the arbiter has requested a trade ⚔️ he's just standing there (with soup) ⚔️ this lawn isn't going to mow itself ⚔️ WORT WORT WORT</span></div>
+
+<canvas id="noise"></canvas><div id="fx" aria-hidden="true"></div>
+<div id="cele" role="alert"><div class="rays"></div><div class="in"><div class="shout impact outline" id="c1"></div><img id="c2" alt=""><div class="who impact outline" id="c3"></div><div class="what impact outline" id="c4"></div></div></div>
+<canvas id="conf"></canvas><div id="toast" role="status"></div>
+<div id="bar">
+  <button id="bTest">🎉 TEST CONFETTI</button>
+  <button id="bBoo">⚔️ TEST ELITES</button>
+  <button id="bSnd">💨 NOISE</button>
+  <button id="bTrash">🗣️ TRASH</button>
+  <button id="bMute" aria-pressed="false" aria-label="Mute">🔊<span class="lbl"> SOUND ON</span></button>
+  <label title="Voice volume"><span class="vl">VOICE</span> <input id="vvol" type="range" min="0" max="100" value="100" aria-label="Voice volume"></label>
+  <label title="Sound effects volume"><span class="vl">FX</span> <input id="vol" type="range" min="0" max="100" value="55" aria-label="Sound effects volume"></label>
+  <button id="bCalm" aria-pressed="false">🧘 CALM</button>
+</div>
+
+<script>
+"use strict";
+/* ===== CONFIG: change these for another week ===== */
+const LEAGUE="1352870248809787392", SEASON=2026;
+const WEEK=+new URLSearchParams(location.search).get("week")||15;
+const US=2, THEM=8;              // roster ids: Caucasians, Elites
+const LIVE_MS=60e3, IDLE_MS=5*60e3;
+/* ================================================= */
+const API="https://api.sleeper.app/v1", API2="https://api.sleeper.com", CDN="https://sleepercdn.com";
+const $=i=>document.getElementById(i), pick=a=>a[Math.random()*a.length|0], rnd=(a,b)=>a+Math.random()*(b-a);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let calm=matchMedia("(prefers-reduced-motion: reduce)").matches, entered=false, muted=false;
+
+/* ---------- BIG PLAY DETECTOR ----------
+   Sleeper has no play-by-play, so compare each player's running stats to the last sync. */
+const v=(s,k)=>+(s&&s[k])||0;
+const rec20=s=>v(s,"rec_20_29")+v(s,"rec_30_39")+v(s,"rec_40p");
+const TDS={pass_td:"PASSING TD",rush_td:"RUSHING TD",rec_td:"RECEIVING TD",st_td:"RETURN TD",fum_rec_td:"FUMBLE TD"};
+const DTDS={def_td:"DEFENSIVE TD",def_st_td:"SPECIAL TEAMS TD"};
+function bigPlays(a,b,isDef,teamCatches=0){
+  const d=k=>v(b,k)-v(a,k), out=[];
+  const tds=isDef?DTDS:TDS;
+  for(const k in tds){const n=d(k);if(n>0)out.push((n>1?n+"x ":"")+tds[k])}
+  if(isDef)return out;
+  const add=(n,yds,what)=>{if(n>0)out.push(n>1?`${n}x 20+ YD ${what}`:`${yds>=20?yds:"20+"} YD ${what}`)};
+  // catches: Sleeper counts them in 20-29 / 30-39 / 40+ buckets, so this is exact
+  const c=rec20(b)-rec20(a);
+  add(c,d("rec")===1?d("rec_yd"):d("rec_lng")>0?v(b,"rec_lng"):0,"CATCH");
+  // runs and passes: new long, or a single attempt that gained 20+
+  const long=(lng,att,yd,forty)=>{
+    if(d(att)===1&&d(yd)>=20)return d(yd);
+    if(d(lng)>0&&v(b,lng)>=20)return v(b,lng);
+    return d(forty)>0?40:0};
+  const r=long("rush_lng","rush_att","rush_yd","rush_40p"); add(r?1:0,r,"RUN");
+  const p=long("pass_lng","pass_cmp","pass_yd","pass_cmp_40p");
+  // a QB also gets credit when his own receivers' 20+ catch count went up
+  const viaTeam=d("pass_cmp")>0?Math.min(teamCatches,d("pass_cmp")):0;
+  add(Math.max(p?1:0,viaTeam),p,"PASS");
+  return out;
+}
+
+/* ---------- SLEEPER SYNC ---------- */
+async function get(u){const r=await fetch(u,{signal:AbortSignal.timeout(20e3)});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
+const S={info:{},proj:{},stats:{},games:{},scoring:null,teams:{},m:{},lastPts:{}};
+const KEY=`brainrot-${LEAGUE}-${WEEK}`;
+let snap=store.get(KEY), timer=0, busy=false, nextAt=0, lastSync=0, isLive=false;
+
+const learn=rows=>rows.forEach(r=>{if(r.player)S.info[r.player_id]={first:r.player.first_name,last:r.player.last_name,pos:r.player.position,team:r.team||r.player.team}});
+const url=u=>/^https:\/\/sleepercdn\.com\//.test(u||"")?u:"";
+async function setup(){
+  const [lg,us,ro,pr]=await Promise.all([get(`${API}/league/${LEAGUE}`),get(`${API}/league/${LEAGUE}/users`),get(`${API}/league/${LEAGUE}/rosters`),get(`${API2}/projections/nfl/${SEASON}/${WEEK}?season_type=regular`)]);
+  for(const r of ro){const id=r.roster_id,u=us.find(x=>x.user_id===r.owner_id)||{};
+    S.teams[id]={name:(u.metadata?.team_name||u.display_name||"???").trim(),logo:url(u.metadata?.avatar),rec:`${r.settings.wins}-${r.settings.losses}`}}
+  learn(pr); S.slots=lg.roster_positions.filter(x=>x!=="BN");
+  for(const r of pr){let t=0;for(const k in r.stats)if(lg.scoring_settings[k])t+=r.stats[k]*lg.scoring_settings[k];S.proj[r.player_id]=t}
+  [["1",US],["2",THEM]].forEach(([i,id])=>{const t=S.teams[id];$("n"+i).textContent=t.name;if(t.logo)$("l"+i).src=$("g"+i).src=t.logo});
+  S.scoring=lg.scoring_settings;
+}
+const gameLive=g=>g.status!=="complete"&&g.status!=="postponed"&&g.status!=="canceled"&&(g.status==="in_game"||(Date.now()>g.start_time&&Date.now()-g.start_time<6*36e5));
+
+async function poll(){
+  if(busy)return; busy=true; clearTimeout(timer); $("s2").textContent="SYNCING...";
+  let wait=LIVE_MS;
+  try{
+    if(!S.scoring)await setup();
+    const [m,st,gm]=await Promise.all([get(`${API}/league/${LEAGUE}/matchups/${WEEK}?_=${Date.now()}`),get(`${API2}/stats/nfl/${SEASON}/${WEEK}?season_type=regular`),get(`${API2}/scores/nfl/regular/${SEASON}/${WEEK}`)]);
+    learn(st); S.stats={}; const tc={};
+    st.forEach(r=>{S.stats[r.player_id]=r.stats||{};if(r.player?.position!=="DEF"&&r.team)tc[r.team]=(tc[r.team]||0)+rec20(r.stats)});
+    S.games={}; gm.forEach(g=>{S.games[g.metadata.home_team]=S.games[g.metadata.away_team]=g});
+    for(const id of [US,THEM]){const x=m.find(y=>y.roster_id===id);if(!x)throw Error("no matchup data");S.m[id]=x}
+    const ids=[...S.m[US].players,...S.m[THEM].players];
+    await Promise.all(ids.filter(i=>!S.info[i]).map(async i=>{try{const p=await get(`${API2}/players/nfl/${i}`);S.info[i]={first:p.first_name,last:p.last_name,pos:p.position,team:p.team}}catch{}}));
+    detect(ids,tc); render();
+    isLive=gm.some(gameLive);
+    const next=Math.min(...gm.filter(g=>g.start_time>Date.now()).map(g=>g.start_time));
+    wait=isLive?LIVE_MS:Math.max(5e3,Math.min(IDLE_MS,next-Date.now()+2e3));
+    lastSync=Date.now(); $("sync").classList.remove("bad"); $("sync").classList.toggle("live",isLive);
+    $("s1").lastChild.textContent=isLive?"LIVE FOOTBALL DETECTED":next<Infinity?"NO GAMES ON. NEXT: "+new Date(next).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"}):"WEEK'S OVER. GO OUTSIDE";
+  }catch(e){
+    console.error(e); $("sync").classList.add("bad"); $("sync").classList.remove("live");
+    $("s1").lastChild.textContent="SLEEPER IS SLEEPING, RETRYING"+(lastSync?" (scores are from "+new Date(lastSync).toLocaleTimeString()+")":"");
+  }
+  busy=false; nextAt=Date.now()+wait; timer=setTimeout(poll,wait);
+}
+setInterval(()=>{if(busy)return;const s=Math.max(0,Math.ceil((nextAt-Date.now())/1e3));$("s2").textContent=`NEXT SYNC ${s>59?Math.floor(s/60)+"m ":""}${s%60}s`;$("s3").textContent=lastSync?"LAST "+new Date(lastSync).toLocaleTimeString():""},1e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastSync>LIVE_MS)poll()});
+
+function detect(ids,tc){
+  const old=snap, now={t:Date.now(),p:{},tc}, found=[];
+  for(const id of new Set(ids)){
+    const cur=S.stats[id], before=old?.p[id];
+    now.p[id]=cur||before||{};
+    if(!before||!cur)continue;          // first time seeing him, or Sleeper dropped his row
+    const i=S.info[id]||{}, ev=bigPlays(before,cur,i.pos==="DEF",Math.max(0,(tc[i.team]||0)-(old.tc?.[i.team]||0)));
+    if(ev.length)found.push({id,ev,us:S.m[US].players.includes(id)});
+  }
+  snap=now; store.set(KEY,now);
+  const mine=found.filter(f=>f.us);
+  if(old&&now.t-old.t>10*60e3&&mine.length>1)        // been away: one party instead of twelve
+    queue.push({shout:"WHILE U WERE GONE",id:mine[0].id,who:mine.map(f=>S.info[f.id]?.last).join(" + "),what:"ALL HAD BIG PLAYS"});
+  else mine.forEach(f=>queue.push(party(f.id,f.ev)));
+  found.filter(f=>!f.us).forEach(f=>queue.push(boo(f.id,f.ev)));
+  runQueue();
+}
+
+/* ---------- RENDER ---------- */
+const name=id=>{const i=S.info[id];return i?`${i.first} ${i.last}`:"Mystery Man"};
+const isDef=id=>S.info[id]?.pos==="DEF";
+const photo=id=>isDef(id)?`${CDN}/images/team_logos/nfl/${id.toLowerCase()}.png`:`${CDN}/content/nfl/players/thumb/${id}.jpg`;
+const total=x=>x.custom_points??x.points??0;
+function left(g){ // share of the game still to play
+  if(!g||g.status==="complete")return 0; if(g.status!=="in_game")return 1;
+  const q=+g.metadata.quarter_num||1,[a,b]=(g.metadata.time_remaining||"0:00").split(":").map(Number);
+  return q>4?0:Math.min(1,((4-q)*900+(a*60+b||0))/3600)}
+function gameText(g){
+  if(!g)return "no game 💀"; if(g.status==="complete")return "done";
+  if(g.status==="in_game"||gameLive(g)){const m=g.metadata,q=m.quarter;return `🔴 ${/^\d$/.test(q)?"Q"+q:q||""} ${m.time_remaining||""}`}
+  return new Date(g.start_time).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"})}
+function statText(id){
+  const s=S.stats[id];if(!s)return "";const a=[],x=(k,l)=>{if(v(s,k))a.push(v(s,k)+" "+l)};
+  if(isDef(id)){x("sack","sack");x("int","int");x("fum_rec","fum rec");if("pts_allow" in s)a.push(v(s,"pts_allow")+" allowed")}
+  else{x("pass_yd","pass yd");x("pass_td","pass TD");x("pass_int","INT");x("rush_yd","rush yd");x("rush_td","rush TD");x("rec","rec");x("rec_yd","rec yd");x("rec_td","rec TD");x("fum_lost","fumble 🤡");x("fgm","FG");x("xpm","XP")}
+  return a.join(", ")}
+function card(id,side){
+  const us=side===US, c=el(us?"button":"div","p"+(us?"":" r"));
+  if(!id||id==="0"){c.append(el("span","n","literally nobody"));if(us)c.disabled=true;return c}
+  const g=S.games[S.info[id]?.team], ev=bigPlays({},S.stats[id],isDef(id)), pts=S.m[side].players_points?.[id]??0;
+  if(g&&gameLive(g))c.classList.add("on"); if(ev.length)c.classList.add("big");
+  const im=el("img");im.alt="";im.loading="lazy";im.src=photo(id);im.onerror=()=>im.remove();
+  const n=el("span","n");n.append(el("b","",name(id)),el("i","",`${S.info[id]?.pos||"?"} ${S.info[id]?.team||"FA"} · ${gameText(g)}`));
+  const st=statText(id);if(st)n.append(el("i","",st));
+  c.append(im,n,el("span","x impact",pts.toFixed(1)));
+  const was=S.lastPts[id]; if(was!=null&&Math.abs(pts-was)>.01){c.classList.add("bump");c.append(el("span","plus impact outline",(pts>was?"+":"")+(pts-was).toFixed(1)))}
+  S.lastPts[id]=pts;
+  if(us){c.title="click to hype him up (does not give points)";c.onclick=()=>{hype(id)}}
+  return c}
+function render(){
+  const A=S.m[US],B=S.m[THEM],proj=x=>x.starters.reduce((t,id)=>t+(x.players_points?.[id]??0)+(S.proj[id]||0)*left(S.games[S.info[id]?.team]),0);
+  const a=total(A),b=total(B),pa=proj(A),pb=proj(B);
+  $("p1").textContent=a.toFixed(2);$("p2").textContent=b.toFixed(2);
+  [["a1",US,a,pa],["a2",THEM,b,pb]].forEach(([i,id,p,q])=>{$(i).replaceChildren(el("div","",`vibes projection: ${q.toFixed(1)}`),el("div","",`aura: ${Math.round(p*1000).toLocaleString()} · ${S.teams[id].rec}`))});
+  const done=[...A.starters,...B.starters].every(id=>left(S.games[S.info[id]?.team])===0),d=Math.abs(a-b).toFixed(2);
+  $("verdict").textContent=a===b?(done?"A TIE. DISGUSTING.":"0 AURA DIFFERENCE"):done?(a>b?`CAUCASIANS WIN BY ${d}. THE COVENANT HAS FALLEN`:`ELITES WIN BY ${d}. DELETE THE APP`):a>b?`UP ${d}. HIS SHIELDS ARE DOWN`:`DOWN ${d}. HE HAS THE SWORD`;
+  $("subline").textContent=A.matchup_id!=null&&A.matchup_id===B.matchup_id?`week ${WEEK} · official beef`:`week ${WEEK} · Sleeper says you don't play each other (Toilet Bowl byes) so this is legally a street fight`;
+  $("rows").replaceChildren(...S.slots.map((s,i)=>{const r=el("div","row");r.append(card(A.starters[i],US),el("div","slot impact",s==="FLEX"?"FLX":s),card(B.starters[i],THEM));return r}));
+  const ba=A.players.filter(x=>!A.starters.includes(x)),bb=B.players.filter(x=>!B.starters.includes(x));
+  $("bench").replaceChildren(...Array.from({length:Math.max(ba.length,bb.length)},(_,i)=>{const r=el("div","row");r.append(ba[i]?card(ba[i],US):el("div"),el("div","slot","🪑"),bb[i]?card(bb[i],THEM):el("div"));return r}));
+  const li=[US,THEM].flatMap(t=>S.m[t].players.map(id=>({t,id,ev:bigPlays({},S.stats[id],isDef(id))}))).filter(x=>x.ev.length)
+    .map(x=>el("li",x.t===THEM?"them":"",`${x.t===US?"🔥":"⚔️"} ${name(x.id)}${S.m[x.t].starters.includes(x.id)?"":" (ON THE BENCH 💀)"}: ${x.ev.join(" + ")}`));
+  $("feed").replaceChildren(...(li.length?li:[el("li","none","nothing yet. everyone is washed.")]));
+  $("m1").textContent=[`CAUCASIANS ${a.toFixed(2)} 💩 ELITES ${b.toFixed(2)}`,"6️⃣7️⃣","sources say the poop smells","a combined "+S.teams[US].rec+" and "+S.teams[THEM].rec+" of pure dominance","certified toilet bowl moment 🚽",`${S.info[A.starters[0]]?.last||"QB"} please bro i am begging`,"the elites are on the wrong ring","chat are we cooked"].join("  💩  ");
+}
+
+/* ---------- SOUNDS (all synthesized, all bad) ---------- */
+let ac,out,noiseBuf;
+function audio(){
+  if(ac){ac.resume();return}
+  ac=new (window.AudioContext||webkitAudioContext)();
+  const sh=ac.createWaveShaper(),c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;c[i]=Math.round(Math.tanh(x*3)*9)/9*.8}
+  sh.curve=c;const bp=ac.createBiquadFilter();bp.type="lowpass";bp.frequency.value=4200;
+  out=ac.createGain();setVol();const pre=ac.createGain();pre.gain.value=.7;pre.connect(sh);sh.connect(bp);bp.connect(out);
+  const cmp=ac.createDynamicsCompressor();out.connect(cmp);cmp.connect(ac.destination);ac.bus=pre;
+  noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noiseBuf.getChannelData(0);let h=0;for(let i=0;i<d.length;i++){if(i%6===0)h=Math.random()*2-1;d[i]=h}
+}
+let talking=0; // while the voice talks, everything else drops to 15%
+function setVol(){if(out)out.gain.setTargetAtTime(muted?0:$("vol").value/100*.6*(talking?.15:1),ac.currentTime,.04)}
+function env(t,dur,g){const n=ac.createGain();n.gain.setValueAtTime(.0001,t);n.gain.linearRampToValueAtTime(g,t+.012);n.gain.setValueAtTime(g,t+dur*.7);n.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(ac.bus);return n}
+function tone(type,f,at,dur,g=.4,to,wob){const t=ac.currentTime+at,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  if(wob){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=wob[0];lg.gain.value=wob[1];l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur)}
+  o.connect(env(t,dur,g));o.start(t);o.stop(t+dur+.05)}
+function hiss(at,dur,g=.25,f=1800){const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=noiseBuf;s.loop=true;b.type="bandpass";b.frequency.value=f;b.Q.value=.6;s.connect(b);b.connect(env(t,dur,g));s.start(t,Math.random());s.stop(t+dur+.05)}
+const SND={
+  boom(){tone("sine",130,0,1.3,1,32);tone("square",60,0,.4,.3,30);hiss(0,.25,.4,400)},
+  fart(){const d=rnd(.5,1.2);tone("sawtooth",rnd(80,120),0,d,.6,rnd(40,60),[rnd(18,34),28]);hiss(0,d,.1,500)},
+  horn(){[0,.2,.4].forEach((a,i)=>[466,470,587].forEach(f=>tone("sawtooth",f,a,i===2?.9:.15,.3)))},
+  boing(){tone("triangle",180,0,.8,.6,600,[11,90])},
+  slide(){tone("sine",1500,0,1,.4,180,[7,30]);hiss(1,.3,.4,300)},
+  wort(){[0,.32,.64].forEach(a=>{tone("sawtooth",95,a,.25,.6,210,[40,25]);hiss(a+.18,.07,.3,900)})},
+  static(){for(let i=0;i<7;i++)hiss(i*.12+rnd(0,.05),rnd(.04,.2),rnd(.15,.4),rnd(600,4000))},
+  modem(){for(let i=0;i<12;i++)tone("square",pick([600,900,1200,1800,2400,300]),i*.07,.07,.18);hiss(.84,.5,.3,2200)},
+  sad(){[311,294,277,247].forEach((f,i)=>tone("sawtooth",f,i*.35,i===3?1.1:.32,.35,i===3?225:null,[6,8]))},
+  flush(){hiss(0,2,.5,700);tone("sine",300,.3,1.6,.25,50,[9,40])},
+  grenade(){for(let i=0,t=0;i<14;i++){tone("square",700+i*90,t,.05,.22);t+=.17-i*.01}tone("sawtooth",300,0,1.5,.12,2600,[30,60]);tone("sine",150,1.55,1.2,1,28);hiss(1.55,.9,.6,700)},
+  sword(){hiss(0,.35,.5,3200);tone("sawtooth",70,.1,1.9,.35,78,[55,14]);[.6,1.1,1.5].forEach(a=>{tone("sawtooth",240,a,.22,.4,80);hiss(a,.2,.45,2400)})},
+  slurp(){[0,.55,1.1].forEach((a,i)=>{const d=i===2?.9:.4;tone("sawtooth",160,a,d,.22,900,[38,120]);hiss(a,d,.45,1500+i*500)});tone("sawtooth",95,2.25,.75,.7,55,[24,30])},
+  shields(){for(let i=0;i<8;i++)tone("square",i%2?880:660,i*.16,.11,.28);tone("sine",160,1.4,1.3,.4,1400,[14,40]);hiss(1.4,1.2,.12,2600)},
+  needler(){for(let i=0;i<16;i++)tone("triangle",rnd(1500,2600),i*.075,.07,.35,700);[2900,3500,2300,4000].forEach((f,i)=>tone("triangle",f,1.35+i*.05,.5,.22));hiss(1.35,.5,.45,3800)},
+  flatline(){[0,.5,1].forEach(a=>tone("sine",980,a,.12,.45));tone("sine",980,1.5,2,.35)},
+  crying(){[0,.6,1.15,1.6].forEach((a,i)=>tone("sawtooth",620-i*60,a,.5,.35,300-i*30,[9,45]));tone("triangle",900,2.1,.5,.3,1700,[20,60])},
+  crowd(){for(let i=0;i<7;i++)tone("sawtooth",rnd(95,170),rnd(0,.25),rnd(1.6,2.3),.13,rnd(75,100),[rnd(4,8),5]);hiss(0,2.2,.18,450)},
+  win(){[523,523,523,698,880,784,698,1047].forEach((f,i)=>tone("square",f*rnd(.975,1.025),i*.13,.14,.25))}
+};
+function play(...n){if(!ac||muted||!entered)return;n.forEach(x=>SND[x]())}
+function say(t){if(muted||!entered||!window.speechSynthesis||+$("vvol").value===0)return;const u=new SpeechSynthesisUtterance(t);u.pitch=pick([.4,1.9]);u.rate=rnd(.8,1.1);
+  u.volume=$("vvol").value/100; // 1 is the loudest a browser allows
+  const me=Date.now(),done=()=>{if(talking===me){talking=0;setVol()}};
+  u.onstart=()=>{talking=me;setVol();setTimeout(done,8000)};u.onend=u.onerror=done;
+  speechSynthesis.cancel();speechSynthesis.speak(u)}
+
+/* ---------- CELEBRATIONS ---------- */
+const queue=[];let partying=false;
+const SHOUTS=["LETS GOOOOO","W W W W W","HOLY AURA","ABSOLUTE CINEMA","HE COOKED","ELITE DOWN","67 67 67","OH HE'S HIM"];
+const party=(id,ev,fake)=>({id,who:name(id),what:(fake?"(FAKE, JUST TESTING) ":"")+ev.join(" + ")+(S.m[US].starters.includes(id)?"":" ...ON YOUR BENCH 💀"),shout:pick(SHOUTS)});
+const boo=(id,ev,fake)=>({boo:true,text:`${fake?"(FAKE, JUST TESTING) ":""}${name(id)}: ${ev.join(" + ")}. ${pick(["nobody asked","L + ratio + wort","reported to the refs","this is elite slander hours","-500 aura"])}`});
+async function runQueue(){
+  if(partying||!entered)return; partying=true;
+  while(queue.length){const q=queue.shift();chatReact(q.boo?"them":"us");
+    if(q.boo){$("toast").textContent="⚔️ "+q.text;$("toast").style.display="block";play("static");upset();await sleep(5000);$("toast").style.display="none";continue}
+    $("c1").textContent=q.shout;$("c3").textContent=q.who;$("c4").textContent=q.what;$("c2").style.display="";$("c2").onerror=()=>$("c2").style.display="none";$("c2").src=photo(q.id);
+    $("cele").classList.add("show");if(!calm)document.body.classList.add("shake");
+    play("boom","horn","static");setTimeout(()=>play("win"),1300);setTimeout(()=>play("fart"),2700);setTimeout(()=>say(`${q.shout}. ${q.who}!`),500);
+    for(let i=0;i<5;i++){cannon();if(!calm)for(let j=0;j<4;j++)cross(Math.random()<.4?art(pick(["tie","mayo","mower","grill"]),rnd(90,150)):pick(["🔥","W","💯","🏈","🗣️","💪","🚀"]),rnd(40,120));await sleep(1250)}
+    $("cele").classList.remove("show");document.body.classList.remove("shake");await sleep(500)}
+  partying=false}
+function hype(id){if(partying)return;audio();const ev=bigPlays({},S.stats[id],isDef(id));
+  if(ev.length){const p=party(id,ev);p.what="REPLAY: "+p.what;queue.push(p);runQueue()}else{play(pick(["sad","fart"]));for(let i=0;i<5;i++)cross("🤡",rnd(30,80))}}
+
+const cf=$("conf"),cx=cf.getContext("2d");let bits=[],cfOn=false;
+function cannon(){
+  const W=innerWidth,H=innerHeight,n=calm?25:W<620?70:120;
+  for(const s of [0,1])for(let i=0;i<n/2;i++)bits.push({x:s*W,y:H*.8,vx:(s?-1:1)*rnd(3,17)*Math.max(.6,W/1300),vy:rnd(-22,-8),r:rnd(0,6),w:rnd(-.25,.25),z:rnd(7,16),c:pick(["#ffe600","#ff2bd6","#39ff14","#39c6ff","#ff5722","#fff"]),e:Math.random()<.09?pick(["💩","🏈","🚽"]):0});
+  if(!cfOn){cfOn=true;cf.width=W;cf.height=H;let t0=performance.now();requestAnimationFrame(function f(t){
+    const k=Math.min(3,(t-t0)/16.7);t0=t;cx.clearRect(0,0,cf.width,cf.height);
+    for(const b of bits){b.vy+=.42*k;b.vx*=.99;b.x+=b.vx*k;b.y+=b.vy*k;b.r+=b.w*k;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);if(b.e){cx.font=b.z*2.4+"px serif";cx.fillText(b.e,0,0)}else{cx.fillStyle=b.c;cx.fillRect(-b.z/2,-b.z/4,b.z,b.z/2)}cx.restore()}
+    bits=bits.filter(b=>b.y<cf.height+60);if(bits.length)requestAnimationFrame(f);else{cfOn=false;cx.clearRect(0,0,cf.width,cf.height)}})}}
+
+/* ---------- STUFF FLYING ACROSS THE SCREEN ---------- */
+function cross(what,size=70,opt={}){
+  if(calm||document.hidden||$("fx").childElementCount>45)return;
+  const s=el("div","sprite");if(typeof what==="string"){s.textContent=what;s.style.fontSize=size+"px";if(/[a-z0-9]/i.test(what))s.className+=" impact outline"}else s.append(what);
+  $("fx").append(s);const W=innerWidth,H=innerHeight,w=s.offsetWidth,r=opt.dir??Math.random()<.5,y=opt.y??rnd(0,H*.8),sp=opt.spin??pick([0,360,-720,1080]),f=[];
+  for(let i=0;i<=12;i++){const p=i/12,x=-w+(W+2*w)*p;f.push({transform:`translate(${r?x:W-x-w}px,${y+Math.sin(p*(opt.waves??9))*(opt.amp??60)}px) rotate(${sp*p+(opt.tilt?(i%2?opt.tilt:-opt.tilt):0)}deg)`})}
+  s.animate(f,{duration:opt.ms??rnd(2500,7000)}).onfinish=()=>s.remove()}
+const pic=id=>{const u=S.teams[id]?.logo;if(!u)return null;const i=el("img");i.src=u;return i};
+function elite(line="WORT WORT WORT"){const b=pic(THEM);if(!b)return;const w=el("div");w.append(b,el("div","impact outline",line));cross(w,0,{spin:0,tilt:12,y:innerHeight*.45,amp:20,waves:30,ms:7000})}
+/* hand-drawn (badly) mascot props */
+const ART={
+ sword:[200,110,'<g style="filter:drop-shadow(0 0 9px #3cf)" fill="#c9f6ff" stroke="#36c5ff" stroke-width="4" stroke-linejoin="round"><path d="M38 48Q110 2 196 22Q118 26 62 54Z"/><path d="M38 62Q110 108 196 88Q118 84 62 56Z"/></g><rect x="14" y="40" width="30" height="30" rx="9" fill="#4b3a78" stroke="#000" stroke-width="4"/>'],
+ grenade:[100,100,'<g style="filter:drop-shadow(0 0 12px #39c6ff)"><circle cx="50" cy="50" r="33" fill="#2a8dff" stroke="#05254d" stroke-width="5"/><circle cx="50" cy="50" r="17" fill="#d9fbff"/><path d="M21 34Q50 50 79 34M21 66Q50 50 79 66" fill="none" stroke="#05254d" stroke-width="5"/></g>'],
+ needle:[130,30,'<path d="M2 15L90 3L128 15L90 27Z" fill="#ff4fd8" stroke="#fff" stroke-width="3" style="filter:drop-shadow(0 0 8px #ff2bd6)"/>'],
+ ghost:[240,110,'<path d="M8 62Q50 18 128 34Q206 36 234 72Q190 66 168 84Q96 100 60 82Q32 84 8 62Z" fill="#6b35b8" stroke="#1d0a3a" stroke-width="6"/><path d="M60 48Q110 34 160 48" fill="none" stroke="#b98cff" stroke-width="7" stroke-linecap="round"/><ellipse cx="80" cy="100" rx="46" ry="7" fill="#39c6ff" opacity=".8"/><ellipse cx="176" cy="98" rx="34" ry="6" fill="#39c6ff" opacity=".8"/>'],
+ tie:[70,170,'<path d="M20 4H50L44 30H26Z" fill="#14285a" stroke="#fff" stroke-width="4"/><path d="M26 30H44L62 132L35 166L8 132Z" fill="#d21f35" stroke="#fff" stroke-width="4"/><path d="M22 58L50 46M17 88L55 70M12 118L60 96M20 146L61 124" stroke="#14285a" stroke-width="10"/>'],
+ mayo:[100,130,'<rect x="20" y="4" width="60" height="22" rx="5" fill="#2465d6" stroke="#000" stroke-width="4"/><path d="M14 40Q14 26 28 26H72Q86 26 86 40V112Q86 126 72 126H28Q14 126 14 112Z" fill="#fffbe8" stroke="#000" stroke-width="4"/><rect x="14" y="56" width="72" height="42" fill="#ffe600" stroke="#000" stroke-width="3"/><text x="50" y="76" text-anchor="middle" font-family="Impact,sans-serif" font-size="20">MAYO</text><text x="50" y="92" text-anchor="middle" font-family="Impact,sans-serif" font-size="11">(TOO SPICY)</text>'],
+ mower:[200,130,'<path d="M60 84L12 12H-4" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round"/><path d="M52 82Q56 58 92 58H158Q184 62 186 96H52Z" fill="#e0262e" stroke="#000" stroke-width="5"/><rect x="92" y="36" width="50" height="24" rx="5" fill="#333" stroke="#000" stroke-width="4"/><g fill="#222" stroke="#ddd" stroke-width="6"><circle cx="74" cy="106" r="18"/><circle cx="164" cy="106" r="18"/></g><path d="M34 112l-14-12M36 120H12M30 104L24 88" stroke="#39ff14" stroke-width="6"/>'],
+ grill:[130,150,'<path d="M14 66Q14 18 65 18Q116 18 116 66Z" fill="#222" stroke="#fff" stroke-width="4"/><path d="M14 72H116Q110 112 65 112Q20 112 14 72Z" fill="#333" stroke="#fff" stroke-width="4"/><path d="M40 108L22 148M90 108L108 148" stroke="#aaa" stroke-width="7"/><path d="M52 14V4H78V14" fill="none" stroke="#aaa" stroke-width="6"/><text x="65" y="98" text-anchor="middle" font-size="22">🌭🍔</text>']
+};
+function art(n,w){const [W,H,b]=ART[n],d=el("div");d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${w}" height="${w*H/W}">${b}</svg>`;return d}
+function ride(team,n,w,x,y){const i=pic(team);if(!i)return null;const d=el("div","ride");d.append(i,art(n,w));i.style.left=x+"px";i.style.top=y+"px";return d} // mascot driving something
+const many=(n,gap,f)=>{for(let i=0;i<n;i++)setTimeout(f,i*gap)};
+const ghostRun=()=>{const g=ride(THEM,"ghost",270,90,-58);if(g)cross(g,0,{dir:true,spin:0,tilt:3,amp:18,ms:3200,y:innerHeight*.55})};
+const mowRun=()=>{const g=ride(US,"mower",210,-62,-40);if(g)cross(g,0,{dir:true,spin:0,tilt:3,amp:5,waves:60,ms:4800,y:innerHeight*.62})};
+
+/* when an Elite does something good: one of these, no repeats until all have played */
+const UPSETS=[
+ ()=>{play("grenade");cross(art("grenade",120),0,{spin:1080,ms:2600});setTimeout(()=>{cross("💥",220,{ms:2400,amp:0,y:innerHeight*.35});cross("YOU GOT STUCK",60,{spin:0,tilt:6})},1550);elite("WORT WORT WORT")},
+ ()=>{play("sword");many(4,420,()=>cross(art("sword",rnd(180,300)),0,{spin:720,ms:2200}));elite("HE HAS THE SWORD")},
+ ()=>{play("slurp");many(9,200,()=>cross(pick(["🍲","🌽","🌶️","🥄"]),rnd(50,110),{spin:0,tilt:25}));elite("*slurp* *slurp* *burp*")},
+ ()=>{play("shields");cross("⚠️ CONFIDENCE SHIELDS DOWN ⚠️",50,{spin:0,amp:8});many(3,400,()=>cross("🛡️",100));elite("recharging aura...")},
+ ()=>{play("needler");many(16,75,()=>cross(art("needle",rnd(90,170)),0,{dir:true,spin:0,amp:0,ms:1300}));elite("pew pew pew pew")},
+ ()=>{play("flatline");cross("📈📉📉📉_________",80,{spin:0,amp:0,ms:4200});cross("💀",140);elite("time of death: just now")},
+ ()=>{play("crying");many(12,130,()=>cross(pick(["😭","💧","👔"]),rnd(40,100)));const i=pic(US);if(i){const w=el("div");w.append(i,el("div","impact outline","IT'S NOT FAIR"));cross(w,0,{spin:0,tilt:10,ms:5000})}},
+ ()=>{play("crowd");many(8,180,()=>cross(pick(["👎","🍅","BOOOO"]),rnd(50,100)));elite("haters (you)")},
+ ()=>{play("wort");setTimeout(()=>play("wort"),1100);many(3,900,()=>elite(pick(["WORT","WORT WORT","WORT???"])));ghostRun()}
+];
+let bag=[];
+function upset(){if(!bag.length)bag=UPSETS.slice().sort(()=>Math.random()-.5);bag.pop()()}
+
+const hoobs=()=>{cross("FUCK THE HOOBS",rnd(50,90),{spin:0,tilt:6,ms:6500});play(pick(["horn","fart","boom"]))};
+const CHAOS=[
+  hoobs,hoobs, // twice = shows up twice as often
+  ()=>{ghostRun();play("shields")},
+  ()=>{mowRun();play("modem")},
+  ()=>{many(3,350,()=>cross(art("tie",rnd(40,80)),0));play("slide")},
+  ()=>{many(3,350,()=>cross(art("mayo",rnd(70,130)),0,{spin:0,tilt:20}));play("boing")},
+  ()=>{cross(art("grill",170),0,{spin:0,tilt:6,ms:5000});many(3,350,()=>cross(pick(["🌭","🍔","💨"]),rnd(40,80)));play("static")},
+  ()=>{cross(art("sword",260),0,{dir:false,spin:0,tilt:10,amp:0,y:innerHeight*.4,ms:2600});cross(art("tie",90),0,{dir:true,spin:0,tilt:25,amp:0,y:innerHeight*.35,ms:2600});setTimeout(()=>cross("💥",150,{ms:2200}),1200);play("sword")},
+  ()=>{const i=pic(THEM);if(i){i.style.opacity=.22;const w=el("div");w.append(i,el("div","impact outline","(invisible)"));cross(w,0,{spin:0,tilt:4,amp:10,ms:8000})}play("static")},
+  ()=>{cross(pick(["OPE, JUST GONNA SNEAK PAST YA","WHO TOUCHED THE THERMOSTAT","WORKING HARD OR HARDLY WORKING","THE GREAT JOURNEY (TO LAST PLACE)","FINISH THE FIGHT (PLEASE, IT'S LATE)","THE ARBITER IS ON WAIVERS"]),rnd(34,62),{spin:0,tilt:4,ms:7500});play("static")},
+  ()=>{elite();play("wort")},
+  ()=>{many(3,350,()=>cross("🍲",rnd(40,90),{spin:0,tilt:20}));play("slurp")},
+  ()=>{const i=pic(US);if(i)cross(i,0,{spin:1440,ms:4000});play("slide")},
+  ()=>{many(3,350,()=>cross("💩",rnd(30,110)));play("fart")},
+  ()=>{many(3,350,()=>cross(art("grenade",rnd(60,110)),0));play("grenade")},
+  ()=>{cross("🚽",190,{ms:3800});cross("🧻",90);play("flush")},
+  ()=>{cross(pick(["SKIBIDI SANGHEILI","SKIBIDI POZOLE","6  7","CERTIFIED TOILET MOMENT","bro thinks he's a playoff team","ERROR 404: WINS NOT FOUND","MINUS 10,000 AURA"]),rnd(40,80),{spin:0,tilt:5});play("static")},
+  ()=>{const i=pic(US),j=pic(THEM);if(i&&j){cross(i,0,{dir:true,y:innerHeight*.4,amp:0,spin:0,tilt:15,ms:3000});cross(j,0,{dir:false,y:innerHeight*.4,amp:0,spin:0,tilt:15,ms:3000});setTimeout(()=>{cross("💥",160,{ms:2500});play("boom")},1400)}},
+  ()=>{cross("🚗💨💨",110,{spin:0,dir:false,amp:0,ms:2300});play("modem")}
+];
+// background gags: one at a time, and only once the screen is clear
+async function chaos(){while(!entered)await sleep(500);for(;;){await sleep(rnd(14e3,26e3));if(!partying&&!document.hidden&&!$("fx").childElementCount){if(calm){if(Math.random()<.3)play("static")}else pick(CHAOS)()}}}
+
+/* ---------- TRASH TALK + FAKE CHAT ---------- */
+/* Deals every line once before any comes back, and remembers across refreshes. */
+function deck(key,list){const k="brainrot-deck-"+key;let used=store.get(k)||[];
+  return()=>{let free=list.filter(x=>!used.includes(x));
+    if(!free.length){used=used.slice(-Math.floor(list.length/2));free=list.filter(x=>!used.includes(x))} // oldest half becomes fair game
+    const x=pick(free);used.push(x);store.set(k,used);return x}}
+const gap=()=>S.m[US]?total(S.m[US])-total(S.m[THEM]):0;
+const trashAny=deck("trash",[
+ "Elites? Elite at what. Elite at losing?",
+ "I have seen better rosters at a garage sale.",
+ "You brought an energy sword to a football game, and still got stuffed at the line.",
+ "Sanghelios called. They want their dignity back.",
+ "Wort wort wort. That is alien for, please stop.",
+ "Your shields are down. Your points are down. Your dad is disappointed.",
+ "Three wins? My toaster has three wins.",
+ "Four jaws, and not one good take.",
+ "The Arbiter reviewed your lineup. He chose exile.",
+ "The Great Journey ends in last place.",
+ "Even the grunts are running away from this roster.",
+ "Master Chief does not need to finish this fight. You are finishing yourselves.",
+ "This lineup has been stuck with a plasma grenade since week one.",
+ "Elites, you are the tutorial level.",
+ "You have active camouflage. Nobody has seen you in the standings.",
+ "The Prophets foresaw this. They laughed.",
+ "A brute would have set a better lineup. With his feet.",
+ "Somebody handed the Elites a needler, and they shot their own season.",
+ "Respawning in three. Two. Next year.",
+ "Your team has legendary difficulty, and easy mode results.",
+ "Put the bowl down and set your lineup.",
+ "Breaking news. Local alien drops soup. Season also dropped."]);
+const trashUp=deck("trashup",["You are losing to the Caucasians. Let that sink in.","Elites are behind. Please recharge your shields and try again.","The Covenant is losing to a man in a necktie.","Scoreboard, split chin. Scoreboard.","We are winning. I am as surprised as you are."]);
+const trashDown=deck("trashdown",["Enjoy the lead, split chin. It is temporary.","We are only losing to be polite.","Elites are winning? I demand a recount.","They are ahead. Clearly, they found the overshield.","We are letting them feel something before we take it away."]);
+const trash=()=>{const g=gap();say(Math.random()<.35&&g?(g>0?trashUp():trashDown()):trashAny())};
+(async()=>{for(;;){await sleep(rnd(30e3,70e3));if(entered&&!partying&&!document.hidden)trash()}})();
+
+// keyed by roster id so the jokes follow the team even if it gets renamed
+const ROAST={
+ 1:["the moose has seen roadkill with more upside","i am a moose and even i know to start a better flex","my antlers get better reception than these receivers","i'd charge at both of you but it's not worth the calories","moose mating season is less embarrassing than this"],
+ 3:["dam. both of you","we build dams. you two build disappointment","i've chewed through logs with more talent","gnawing on my own lodge so i don't have to watch","leave it to beavers to have an actual offense"],
+ 4:["if you two don't stop i WILL turn this van around","there's a goldfish cracker under my seat with more upside","both of you can sit in the way back and think about it","my sliding door has better hands","we are NOT stopping for either of you"],
+ 5:["i'm literally deceased and i'm still more alive than these rosters","see you both down here soon","i died and it was less painful than this","saving you two a plot next to mine","rest in peace to the concept of football"],
+ 6:["i'm a mammal that lays eggs and YOU TWO are the weird ones","neither of these teams makes biological sense","i have venom in my ankles and these lineups are still more toxic","god built me out of spare parts and i'm better assembled than this","duck bill, beaver tail, zero respect for either of you"],
+ 7:["i live in the ground and you're both beneath me","cut me in half and you get two better teams","i have no eyes and i'm still glad i can't see this","even the early bird passed on this matchup","i've been stepped on with more dignity"],
+ 9:["been awake since thursday and this is the worst part of it","talking really fast: this game is bad this game is so bad","i have seventeen ideas to fix this matchup and all of them are screaming","i cleaned my whole house instead of watching this","my heart rate went DOWN watching these two"],
+ 10:["i'm not a perfect person but at least i'm not either of you","and the reason is YOU (both of you are bad)","crawling in my own direction, away from this matchup","this game peaked in 2004","someone play a sad guitar solo for both of them"],
+ 11:["this matchup is giving clearance rack","one has a necktie, one has armor, neither has taste","i wouldn't be caught dead in either lineup","the audacity to play football in public like this","security, escort them both out"],
+ 12:["fastest way to the bottom i've ever seen, and i'm a speed demon","0 to eliminated in 14 weeks","both engines are on fire and neither of them noticed","i've been lapped by better teams. parked","check engine light has been on since week 2"]};
+const CHAT=[
+ // both
+ "who is winning? wait i don't care","this is the toilet bowl of toilet bowls 🚽","they're on a BYE and still found a way to play badly","can they both lose","commissioner can we contract two teams",
+ "necktie guy vs space lizard. cinema","sir this is a consolation bracket","i'd rather watch the poop dodge toilets","who made this website and are they ok","my bench would beat both of these",
+ "bro made a whole website for a game that doesn't count 💀","two teams enter, nobody cares","whoever wins should still apologize","they should settle this with rock paper scissors","i muted this matchup in real life",
+ "my therapist said i should stop watching this","is there a mercy rule for spectators","both of these teams were built by a raccoon with wifi","i've seen better matchups in my sock drawer","nobody tell them there's no trophy",
+ "the only thing on the line here is the line at the toilet","loser has to keep being themselves","this is what they show you in fantasy football jail","somebody's going to win this and it'll be the saddest win in history","put this game on a list. any list. the bad list",
+ "refs should just call it. health reasons","i've had dental work with more highlights","breaking: local men argue over 11th place","this matchup has a 2 star rating and both stars are injured","the airhorn is doing more than either roster",
+ // elites
+ "elites got energy swords and zero energy","elites out here playing on legendary with the controller unplugged","four jaws and still can't talk his way out of this","the covenant fell for less than this","wort wort wort = 'i forgot to set my lineup'",
+ "elites are one sticky grenade away from a rebuild","master chief saw this roster and went back to cryosleep","the arbiter would like to be traded","bro has an invisibility cloak and his points are wearing it","elites' shields have been recharging since september",
+ "halo 2 had fewer bugs than this lineup","imagine crossing the galaxy to finish 11th","the prophets promised a great journey and it's the waiver wire","he needs an overshield and a wide receiver","this elite got teabagged by the schedule",
+ "a grunt with a methane tank could coach this better","banshee drivers get more airtime than his receivers","tell the elites the flag is in the OTHER base","he dual wields bad decisions","ok but why is the alien holding soup",
+ "elites drafted with one hand because the other had soup","four jaws is actually ideal for pozole","energy sword in one hand, pozole in the other, no hands left for football","the soup has more upside than his flex spot",
+ // caucasians
+ "caucasians drafted with the thermostat at 68 and it shows","caucasians out here playing like unseasoned chicken","somebody take the mayo away from him","caucasians clapped when the plane landed and that was their best play","the necktie is cutting off circulation to the offense",
+ "he's going to say 'welp' and slap his knees any minute","caucasians roster is room temperature","he mowed the lawn instead of checking injuries","that smile is the smile of a man with no RB depth","caucasians said 'ope' and got run over",
+ "this team has the rhythm of a wedding electric slide","defending champ btw. DEFENDING CHAMP 😭","he won it all in 2025 and spent it all on mayo","bro went from champion to chamber pot","he's grilling. his team is also cooked",
+ "caucasians brought potato salad with raisins to a title defense","new balance shoes, old balance standings","he said 'working hard or hardly working' and it was hardly working","the lawn looks great though","caucasians playing like they have a 9am meeting"];
+const PLAYER=deck("ptemplate",["starting {p} is a cry for help","{p} deserves better than the {t}","{p} has to list the {t} on his resume now","{p} found out who rosters him and sighed","does {p} know he's part of this",
+ "free {p}","i offered a kicker for {p} and the {t} thought about it","{p} is carrying the {t} like groceries in one trip","praying for {p} in these trying times","if {p} goes off for the {t} i'm deleting the app","{p} to the {t} was a hostage situation","someone wellness check {p}"]);
+const REACT={us:deck("react-us",["ok caucasians we get it","he's gonna play the airhorn isn't he","one good play and he's unbearable","cool. still a toilet bowl team","confetti for THAT?","necktie guy is doing the dance again","oh no he's happy","great now we have to hear about it","he just slapped his knees. i heard it from here","somewhere a lawnmower revved","even a broken clock","elites shields DOWN 💥","okay that was kind of nasty","screenshot it, it won't happen again","that's one. you need like nine more"]),
+ them:deck("react-them",["WORT WORT WORT","caucasians fans in shambles 😭","someone check on necktie guy","even the alien is surprised","HE HAS THE ENERGY SWORD","killtacular","the covenant is so back","stuck him with the plasma lmaooo","the pozole is hitting","shields recharged apparently","the arbiter is smiling with all four jaws","necktie just got tighter","oh he's LOSING losing","split chin gang rise up","caucasians down bad, mayo everywhere","running riot"])};
+const SCORE=deck("score",["{a} to {b}. is that the score or the temperature","{w} up {d} and somehow still losing at life","{r1} vs {r2}. a clash of absolutely nobody","{a} to {b} and i feel worse for knowing","{w} by {d}. alert literally no one","{d} points apart and zero points worth watching"]);
+const COLORS=["#ff7ae0","#ffe600","#39ff14","#39c6ff","#ff9d4d","#b79bff"];
+function chatMsg(text,from){
+  const others=Object.keys(S.teams).map(Number).filter(i=>i!==US&&i!==THEM);if(!others.length)return;
+  const id=from||pick(others.filter(i=>i!==chatMsg.last)),t=S.teams[id],d=el("div"),b=el("b","",t.name+":");chatMsg.last=id;b.style.color=COLORS[id%COLORS.length];
+  if(t.logo){const i=el("img");i.alt="";i.src=t.logo;i.onerror=()=>i.remove();d.append(i)}
+  d.append(b,text);const m=$("msgs"),stick=m.scrollHeight-m.scrollTop-m.clientHeight<40;m.append(d);while(m.children.length>50)m.firstChild.remove();if(stick)m.scrollTop=m.scrollHeight}
+const owner={};for(const i in ROAST)ROAST[i].forEach(x=>owner[x]=+i);
+const HOOBS={3:"unrelated but fuck the hoobs",7:"both of these teams stink but also fuck the hoobs",9:"FUCK THE HOOBS FUCK THE HOOBS FUCK THE HOOBS",12:"can we all at least agree on fuck the hoobs"};
+for(const i in HOOBS)owner[HOOBS[i]]=+i;
+const hoobReply=deck("hoobs",["what did i even do","i'm literally not in this game","the reason is me i guess","stray bullet from a 12th place argument"]);
+const line=deck("chat",[...Object.keys(owner),...CHAT]);
+let scoreSeen="",scoreAgo=0,playerSeen=[];
+function chatRandom(){
+  const A=S.m[US],B=S.m[THEM],a=total(A),b=total(B),k=Math.random(),sc=a+"|"+b;scoreAgo++;
+  if(k<.15&&sc!==scoreSeen&&a!==b&&scoreAgo>6){ // only if the score moved since the last score joke
+    scoreSeen=sc;scoreAgo=0;const f={a:a.toFixed(1),b:b.toFixed(1),d:Math.abs(a-b).toFixed(1),w:a>b?"caucasians":"elites",r1:S.teams[US].rec,r2:S.teams[THEM].rec};
+    return chatMsg(SCORE().replace(/\{(\w+)\}/g,(_,x)=>f[x]))}
+  if(k>.82){const all=[...A.starters,...B.starters].filter(i=>S.info[i]&&!isDef(i)&&!playerSeen.includes(i));
+    if(all.length){const id=pick(all);playerSeen=[...playerSeen,id].slice(-12);return chatMsg(PLAYER().replace("{p}",S.info[id].last).replace("{t}",A.starters.includes(id)?"caucasians":"elites"))}}
+  const x=line();chatMsg(x,owner[x]);
+  if(Object.values(HOOBS).includes(x))setTimeout(()=>chatMsg(Math.random()<.4?`${S.teams[10].rec} btw. cry about it`:hoobReply(),10),2500)}
+function chatReact(side){many(2,1200,()=>chatMsg(REACT[side]()))}
+(async()=>{while(!S.m[US])await sleep(500);chatRandom();for(;;){await sleep(rnd(12e3,28e3));if(!document.hidden)chatRandom()}})();
+
+const nz=$("noise"),nx=nz.getContext("2d");nz.width=160;nz.height=100;const nd=nx.createImageData(160,100);
+setInterval(()=>{if(calm||document.hidden)return;for(let i=0;i<nd.data.length;i+=4){nd.data[i]=nd.data[i+1]=nd.data[i+2]=Math.random()*255;nd.data[i+3]=255}nx.putImageData(nd,0,0)},110);
+
+/* ---------- RETENTION GAMEPLAY ---------- */
+(()=>{
+  const c=$("surf"),g=c.getContext("2d");let obs=[],lane=1,x=1,t0=0,spawn=0,n=0,dist=0,jump=0;
+  function size(){c.width=c.clientWidth;c.height=c.clientHeight}size();addEventListener("resize",size);
+  function frame(t){requestAnimationFrame(frame);if(document.hidden||(calm&&n+dist>0))return;
+    const dt=Math.min(.05,(t-t0)/1e3);t0=t;dist+=dt;const W=c.width,H=c.height,hy=H*.28,
+      P=(l,z)=>{const p=1/(1+z*3.2),w=Math.min(W*.8,620);return[W/2+(l-1)*w/3*p,hy+(H*.9-hy)*p,p]};
+    g.fillStyle="#6be1ff";g.fillRect(0,0,W,hy);g.fillStyle="#2e8b3d";g.fillRect(0,hy,W,H);
+    for(let i=0;i<9;i++){const h=20+(i*37%40);g.fillStyle=["#7b4bd6","#d64b8a","#e0912f"][i%3];g.fillRect(i*W/9,hy-h,W/9-6,h)}
+    const a=P(-.5,6),b=P(2.5,6),d=P(2.5,-.1),e=P(-.5,-.1);g.fillStyle="#55504a";g.beginPath();[a,b,d,e].forEach((q,i)=>g[i?"lineTo":"moveTo"](q[0],q[1]));g.fill();
+    g.strokeStyle="#c9b48a";for(let i=0;i<14;i++){const z=((i/14-dist*.28)%1+1)%1*5,l=P(-.5,z),r=P(2.5,z);g.lineWidth=5*l[2];g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(r[0],r[1]);g.stroke()}
+    spawn-=dt;if(spawn<0){spawn=rnd(.6,1.1);const l=Math.random()*3|0;obs.push({l,z:5,k:"🚽"});if(Math.random()<.6)obs.push({l:(l+1)%3,z:5,k:pick(["🛸","🪙","🏈"])})}
+    obs.forEach(o=>o.z-=dt*1.8);
+    const near=obs.filter(o=>o.k==="🚽"&&o.z>0&&o.z<1.5);
+    if(near.some(o=>o.l===lane)){const free=[0,1,2].filter(l=>Math.abs(l-lane)<2&&!near.some(o=>o.l===l));if(free.length)lane=pick(free);else jump=1}
+    x+=(lane-x)*Math.min(1,dt*12);jump=Math.max(0,jump-dt*1.6);
+    obs=obs.filter(o=>{if(o.z<=0){if(o.k==="🚽")$("dodged").textContent=++n;return false}return true});
+    g.textAlign="center";obs.sort((p,q)=>q.z-p.z).forEach(o=>{const q=P(o.l,o.z);g.font=62*q[2]+"px serif";g.fillText(o.k,q[0],q[1])});
+    const m=P(x,0);g.save();g.translate(m[0],m[1]-Math.abs(Math.sin(dist*9))*9-Math.sin(jump*Math.PI)*60);g.rotate(Math.sin(dist*9)*.16);g.font="58px serif";g.fillText("💩",0,0);g.restore();
+    g.textAlign="left";g.font="bold 18px Impact,sans-serif";g.fillStyle="#fff";g.strokeStyle="#000";g.lineWidth=4;const s="AURA "+(dist*67|0);g.strokeText(s,10,24);g.fillText(s,10,24);
+  }requestAnimationFrame(frame)})();
+
+/* ---------- BUTTONS ---------- */
+function setCalm(x){calm=x;document.body.classList.toggle("calm",x);$("bCalm").setAttribute("aria-pressed",x);if(x)$("fx").replaceChildren()}
+setCalm(calm);
+$("enter").onclick=()=>{audio();entered=true;$("gate").remove();play("boom");runQueue()};
+$("bTest").onclick=()=>{if(!S.m[US]||partying)return;audio();queue.push(party(pick(S.m[US].starters.filter(i=>i!=="0")),[pick(["67 YD CATCH","99 YD RUN","4x TD"])],true));runQueue()};
+$("bBoo").onclick=()=>{if(!S.m[THEM]||partying)return;audio();queue.push(boo(pick(S.m[THEM].starters.filter(i=>i!=="0")),[pick(["67 YD CATCH","99 YD RUN","4x TD"])],true));runQueue()};
+$("bTrash").onclick=()=>{if(partying)return;audio();trash()};
+$("bSnd").onclick=()=>{audio();play(pick(Object.keys(SND)))};
+$("bMute").onclick=()=>{muted=!muted;setVol();if(muted&&window.speechSynthesis)speechSynthesis.cancel();$("bMute").replaceChildren(muted?"🔇":"🔊",el("span","lbl",muted?" MUTED":" SOUND ON"));$("bMute").setAttribute("aria-pressed",muted)};
+for(const i of ["vol","vvol"]){const k="brainrot-"+i,x=store.get(k);if(x!=null)$(i).value=x;$(i).onchange=()=>store.set(k,+$(i).value)}
+$("vol").oninput=setVol;
+$("bCalm").onclick=()=>setCalm(!calm);
+poll();chaos();
+</script>
+</body>
+</html>
